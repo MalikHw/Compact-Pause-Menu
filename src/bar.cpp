@@ -7,9 +7,9 @@ struct MyCustomBar : Modify<MyCustomBar, PauseLayer> {
 
     void moverGrupo(const char* labelID, const char* percentID, const char* barID, float x, float y) {
 
-        auto label = static_cast<CCLabelBMFont*>(this->getChildByID(labelID));
-        auto percent = this->getChildByID(percentID);
-        auto bar = static_cast<CCSprite*>(this->getChildByID(barID));
+        auto label = static_cast<CCLabelBMFont*>(m_mainLayer->getChildByID(labelID));
+        auto percent = m_mainLayer->getChildByID(percentID);
+        auto bar = static_cast<CCSprite*>(m_mainLayer->getChildByID(barID));
 
         if (!label || !percent || !bar) return;
 
@@ -50,7 +50,7 @@ struct MyCustomBar : Modify<MyCustomBar, PauseLayer> {
         auto playLayer = PlayLayer::get();
         if (playLayer && playLayer->m_level) {
 
-            if (auto normalLabel = this->getChildByID("normal-mode-label")) {
+            if (auto normalLabel = m_mainLayer->getChildByID("normal-mode-label")) {
 
                 int attempts = playLayer->m_level->m_attempts;
                 auto attemptsLabel = CCLabelBMFont::create(

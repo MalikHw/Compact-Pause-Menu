@@ -7,7 +7,7 @@ class $modify(PointsLabelFix, PauseLayer) {
     void customSetup() {     
         PauseLayer::customSetup();
         auto layerSize = this->getContentSize();   
-        if (auto pointsLabel = static_cast<CCLabelBMFont*>(this->getChildByID("points-label"))) {     
+        if (auto pointsLabel = static_cast<CCLabelBMFont*>(m_mainLayer->getChildByID("points-label"))) {     
             float posX = layerSize.width * 0.23f;         
             float posY = (layerSize.height / 2) + 70.f;
             pointsLabel->setPosition({ posX, posY });

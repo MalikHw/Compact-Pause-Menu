@@ -44,7 +44,7 @@ struct MyCustomTitle : Modify<MyCustomTitle, PauseLayer> {
         PauseLayer::customSetup();
 
         auto layerSize = this->getContentSize();
-        auto title = static_cast<CCLabelBMFont*>(this->getChildByID("level-name"));
+        auto title = static_cast<CCLabelBMFont*>(m_mainLayer->getChildByID("level-name"));
 
         if (!title) return;
         auto playLayer = PlayLayer::get();

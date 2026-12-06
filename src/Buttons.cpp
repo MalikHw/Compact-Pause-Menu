@@ -8,7 +8,7 @@ struct MyCustomPause : Modify<MyCustomPause, PauseLayer> {
         PauseLayer::customSetup();
 
         auto layerSize = this->getContentSize();
-        auto oldMenu = this->getChildByID("center-button-menu");
+        auto oldMenu = m_mainLayer->getChildByID("center-button-menu");
 
         auto newMenu = CCMenu::create();
         newMenu->setID("my-compact-menu"_spr);
@@ -27,19 +27,18 @@ struct MyCustomPause : Modify<MyCustomPause, PauseLayer> {
             "play-button"
         };
 
-        if (oldMenu) {
-            for (auto const& id : buttonsToMove) {
-                if (auto btn = oldMenu->getChildByID(id)) {
-                    btn->retain();
-                    btn->removeFromParent();
-                    newMenu->addChild(btn);
-                    btn->release();
+        for (auto const& id : buttonsToMove) {
+            if (auto btn = m_mainLayer->getChildByIDRecursive(id)) {
+                btn->retain();
+                btn->removeFromParent();
+                newMenu->addChild(btn);
+                btn->release();
 
-                    btn->setZOrder(0);
-                }
+                btn->setZOrder(0);
             }
-            oldMenu->setVisible(false);
         }
+        if (oldMenu) oldMenu->setVisible(false);
+        if (auto rightMenu = m_mainLayer->getChildByID("right-button-menu")) rightMenu->updateLayout();
 
         auto layout = AxisLayout::create(Axis::Column);
         layout->setGap(10.f);

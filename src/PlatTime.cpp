@@ -8,7 +8,7 @@ class $modify(timmer, PauseLayer) {
         PauseLayer::customSetup();
         auto layerSize = this->getContentSize();
 
-        if (auto timeLabel = static_cast<CCLabelBMFont*>(this->getChildByID("play-time"))) {
+        if (auto timeLabel = static_cast<CCLabelBMFont*>(m_mainLayer->getChildByID("play-time"))) {
             float posX = layerSize.width * 0.23f;
             float posY = (layerSize.height / 2) + 90.f;
             timeLabel->setPosition({ posX, posY });

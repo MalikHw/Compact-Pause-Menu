@@ -29,8 +29,8 @@ struct MyCustomSliders : Modify<MyCustomSliders, PauseLayer> {
         float musicPctY = layerSize.height * 0.61f;
         float sfxPctY = layerSize.height * 0.547f;
 
-        auto musicSliderNode = this->getChildByID("music-slider");
-        auto musicLabel = this->getChildByID("music-label");
+        auto musicSliderNode = m_mainLayer->getChildByID("music-slider");
+        auto musicLabel = m_mainLayer->getChildByID("music-icon");
 
         if (musicSliderNode && musicLabel) {
             musicSliderNode->setScale(0.6f);
@@ -58,8 +58,8 @@ struct MyCustomSliders : Modify<MyCustomSliders, PauseLayer> {
             this->addChild(m_fields->m_musicPctLabel);
         }
 
-        auto sfxSliderNode = this->getChildByID("sfx-slider");
-        auto sfxLabel = this->getChildByID("sfx-label");
+        auto sfxSliderNode = m_mainLayer->getChildByID("sfx-slider");
+        auto sfxLabel = m_mainLayer->getChildByID("sfx-icon");
 
         if (sfxSliderNode && sfxLabel) {
             sfxSliderNode->setScale(0.6f);
@@ -91,7 +91,7 @@ struct MyCustomSliders : Modify<MyCustomSliders, PauseLayer> {
     void musicSliderChanged(CCObject* sender) {
         PauseLayer::musicSliderChanged(sender);
 
-        auto slider = static_cast<Slider*>(this->getChildByID("music-slider"));
+        auto slider = static_cast<Slider*>(m_mainLayer->getChildByID("music-slider"));
 
         if (m_fields->m_musicPctLabel && slider) {
             float val = slider->getValue();
@@ -103,7 +103,7 @@ struct MyCustomSliders : Modify<MyCustomSliders, PauseLayer> {
     void sfxSliderChanged(CCObject* sender) {
         PauseLayer::sfxSliderChanged(sender);
 
-        auto slider = static_cast<Slider*>(this->getChildByID("sfx-slider"));
+        auto slider = static_cast<Slider*>(m_mainLayer->getChildByID("sfx-slider"));
 
         if (m_fields->m_sfxPctLabel && slider) {
             float val = slider->getValue();

@@ -32,7 +32,7 @@ class $modify(MyPauseLayer, PauseLayer) {
         bool isRobtop = (level->m_songID == 0);
 
         auto songWidget = CustomSongWidget::create(
-            songInfo, nullptr, true, true, true, isRobtop, false, false, 0
+            songInfo, nullptr, true, true, true, isRobtop, false, false, 0, false, false
         );
 
         if (songWidget) {

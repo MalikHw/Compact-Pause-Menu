@@ -1,4 +1,7 @@
 ## Compact Pause Menu
+# 1.0.21
+- Geode v6 port
+
 # 1.0.20
 - An option was added to increase the capacity of the buttons at the bottom of the pause menu.
 

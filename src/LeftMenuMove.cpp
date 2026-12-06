@@ -58,7 +58,7 @@ class $modify(PagedPauseMenu, PauseLayer) {
     }
 
     void moverBotones() {
-        auto oldMenu = this->getChildByID("left-button-menu");
+        auto oldMenu = m_mainLayer->getChildByID("left-button-menu");
         auto innerMenu = m_fields->m_innerMenu;
 
         if (oldMenu && innerMenu) {
